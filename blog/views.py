@@ -1,4 +1,16 @@
 <<<<<<< HEAD
+#post_list
+from django.shortcuts import render
+from django.utils import timezone
+from .models import Post
+
+
+def post_list(request):
+    # Mengambil semua post yang sudah di-publish, diurutkan berdasarkan tanggal publish
+    posts = Post.objects.filter(published_date__lte=timezone.now()).order_by('published_date')
+    return render(request, 'blog/post_list.html', {'posts': posts})
+=======
+<<<<<<< HEAD
 from django.shortcuts import render
 
 # Create your views here.
@@ -43,3 +55,4 @@ def post_edit(request, pk):
         form = PostForm(instance=post)
     return render(request, 'blog/post_edit.html', {'form': form})
 >>>>>>> upstream/main
+>>>>>>> 457957e0c03b7a51067c702bf18ec1581aeec13f

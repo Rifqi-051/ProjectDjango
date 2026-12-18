@@ -1,3 +1,10 @@
+<<<<<<< HEAD
+.venv/
+myenv/
+db.sqlite3
+__pycache__/
+*.pyc
+=======
 # Python
 *.py[cod]
 *$py.class
@@ -31,3 +38,4 @@ db.sqlite3-journal
 *.swp
 *.swo
 *~
+>>>>>>> 457957e0c03b7a51067c702bf18ec1581aeec13f
