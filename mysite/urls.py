@@ -1,3 +1,12 @@
+<<<<<<< HEAD
+# mysite/urls.py
+from django.contrib import admin
+from django.urls import path, include  # Pastikan include di-import
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('blog.urls')),  # Tambahkan baris ini
+=======
 """
 URL configuration for mysite project.
 
@@ -19,4 +28,5 @@ from django.urls import path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+>>>>>>> 457957e0c03b7a51067c702bf18ec1581aeec13f
 ]
