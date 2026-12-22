@@ -37,8 +37,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+<<<<<<< HEAD
+    'blog'
+=======
     'blog',
+<<<<<<< HEAD
     'tinymce',
+=======
+>>>>>>> upstream/main
+>>>>>>> 457957e0c03b7a51067c702bf18ec1581aeec13f
 ]
 
 MIDDLEWARE = [
@@ -124,8 +131,12 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+<<<<<<< HEAD
 LOGIN_REDIRECT_URL = '/'
 
 # Konfigurasi untuk file yang diunggah pengguna
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+=======
+
+>>>>>>> 457957e0c03b7a51067c702bf18ec1581aeec13f

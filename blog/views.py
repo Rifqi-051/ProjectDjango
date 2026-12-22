@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 from django.shortcuts import render, get_object_or_404, redirect
 from django.utils import timezone
 from django.contrib.auth import logout
@@ -5,21 +6,41 @@ from django.contrib.auth.decorators import login_required
 from .models import Post
 from .forms import PostForm, CommentForm
 
+=======
+<<<<<<< HEAD
+from django.shortcuts import render
+
+# Create your views here.
+=======
+from django.shortcuts import render, get_object_or_404, redirect
+from django.utils import timezone
+from .models import Post
+from .forms import PostForm
+>>>>>>> 457957e0c03b7a51067c702bf18ec1581aeec13f
 
 def post_list(request):
     posts = Post.objects.filter(published_date__lte=timezone.now()).order_by('published_date')
     return render(request, 'blog/post_list.html', {'posts': posts})
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 457957e0c03b7a51067c702bf18ec1581aeec13f
 def post_detail(request, pk):
     post = get_object_or_404(Post, pk=pk)
     return render(request, 'blog/post_detail.html', {'post': post})
 
+<<<<<<< HEAD
 
 @login_required
 def post_new(request):
     if request.method == "POST":
         form = PostForm(request.POST, request.FILES)
+=======
+def post_new(request):
+    if request.method == "POST":
+        form = PostForm(request.POST)
+>>>>>>> 457957e0c03b7a51067c702bf18ec1581aeec13f
         if form.is_valid():
             post = form.save(commit=False)
             post.author = request.user
@@ -30,12 +51,19 @@ def post_new(request):
         form = PostForm()
     return render(request, 'blog/post_edit.html', {'form': form})
 
+<<<<<<< HEAD
 
 @login_required
 def post_edit(request, pk):
     post = get_object_or_404(Post, pk=pk)
     if request.method == "POST":
         form = PostForm(request.POST, request.FILES, instance=post)
+=======
+def post_edit(request, pk):
+    post = get_object_or_404(Post, pk=pk)
+    if request.method == "POST":
+        form = PostForm(request.POST, instance=post)
+>>>>>>> 457957e0c03b7a51067c702bf18ec1581aeec13f
         if form.is_valid():
             post = form.save(commit=False)
             post.author = request.user
@@ -45,6 +73,7 @@ def post_edit(request, pk):
     else:
         form = PostForm(instance=post)
     return render(request, 'blog/post_edit.html', {'form': form})
+<<<<<<< HEAD
 
 def custom_logout(request):
     logout(request)
@@ -63,3 +92,6 @@ def add_comment_to_post(request, pk):
     else:
         form = CommentForm()
     return render(request, 'blog/add_comment_to_post.html', {'form': form})
+=======
+>>>>>>> upstream/main
+>>>>>>> 457957e0c03b7a51067c702bf18ec1581aeec13f
